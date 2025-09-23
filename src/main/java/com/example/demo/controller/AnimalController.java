@@ -1,10 +1,10 @@
 package com.example.demo.controller;
 
-import com.example.demo.domain.Animal;
+import com.example.demo.domain.dto.AnimalDTO;
+import com.example.demo.domain.model.Animal;
 import com.example.demo.service.AnimalService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,8 +19,8 @@ public class AnimalController {
     }
 
     @PostMapping
-    public ResponseEntity<Animal> cadastrarAnimal(@RequestBody Animal animal) {
-        Animal criado = animalService.cadastrarAnimal(animal);
+    public ResponseEntity<Animal> cadastrarAnimal(@RequestBody AnimalDTO dto) {
+        Animal criado = animalService.cadastrarAnimal(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(criado);
     }
 
@@ -60,8 +60,8 @@ public class AnimalController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Animal> editar(@PathVariable int id, @RequestBody Animal animal) {
-        Animal atualizado = animalService.editar(id, animal);
+    public ResponseEntity<Animal> editar(@PathVariable int id, @RequestBody AnimalDTO dto) {
+        Animal atualizado = animalService.editar(id, dto);
         return atualizado != null ? ResponseEntity.ok(atualizado) : ResponseEntity.notFound().build();
     }
 

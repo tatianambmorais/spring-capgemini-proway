@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
-import com.example.demo.domain.Animal;
+import com.example.demo.domain.dto.AnimalDTO;
+import com.example.demo.domain.model.Animal;
 import com.example.demo.repository.AnimalRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -12,15 +13,14 @@ public class AnimalService {
     public AnimalService(AnimalRepository animalRepository) {
         this.animalRepository = animalRepository;
     }
-    public Animal cadastrarAnimal(Animal animal) {
-        Animal animalCadastrado = new Animal();
-        animalCadastrado.setId(animal.getId());
-        animalCadastrado.setName(animal.getName());
-        animalCadastrado.setEspecie(animal.getEspecie());
-        animalCadastrado.setIdade(animal.getIdade());
-        animalRepository.save(animalCadastrado);
+    public Animal cadastrarAnimal(AnimalDTO dto) {
+        Animal animalCadastrado = Animal.builder()
+                .nome(dto.nome())
+                .especie(dto.especie())
+                .idade(dto.idade())
+                .build();
+        return animalRepository.save(animalCadastrado);
 
-        return  animalCadastrado;
     }
 
     public List<Animal> listarAnimais() {
@@ -48,14 +48,17 @@ public class AnimalService {
         return false;
     }
 
-    public Animal editar(int id, Animal animal) {
+    public Animal editar(int id, AnimalDTO dto) {
         Animal animalParaEditar = animalRepository.findById(id).orElse(null);
         if (animalParaEditar != null) {
-            animalParaEditar.setName(animal.getName());
-            animalParaEditar.setEspecie(animal.getEspecie());
-            animalParaEditar.setIdade(animal.getIdade());
-            animalRepository.save(animalParaEditar);
+            animalParaEditar = Animal.builder()
+                    .nome(dto.nome())
+                    .especie(dto.especie())
+                    .idade(dto.idade())
+                    .build();
+            return animalRepository.save(animalParaEditar);
         }
-        return animalParaEditar;
+        return null;
     }
+
 }
